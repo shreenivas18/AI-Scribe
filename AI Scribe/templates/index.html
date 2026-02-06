@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-SCRIBE</title>
+    <!-- Google Fonts for better typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <!-- jsPDF for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+    <div class="background-blob"></div>
+    <div class="background-blob-2"></div>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="badge">AI-Powered Healthcare</div>
+                <h1>AI-SCRIBE</h1>
+                <p class="hero-subtitle">The intelligent bridge between patient care and clinical documentation.
+                    Streamline your workflow with state-of-the-art Azure Speech and OpenAI technology.</p>
+                <!-- <div class="hero-attribution">Designed by <span class="designer-name">PREEMAL PINTO</span></div> -->
+                <div class="hero-actions">
+                    <a href="#main-app" class="primary-btn pulse">Get Started</a>
+                    <a href="#about" class="secondary-btn">Learn More</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="visual-circle">
+                    <span class="visual-icon">🎙️</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project Details Stats -->
+        <section class="project-stats">
+            <div class="stat-card">
+                <div class="stat-icon">⏱️</div>
+                <div class="stat-info">
+                    <span class="stat-value">30m</span>
+                    <span class="stat-label">Max Duration</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⚡</div>
+                <div class="stat-info">
+                    <span class="stat-value">Real-time</span>
+                    <span class="stat-label">Processing</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🔒</div>
+                <div class="stat-info">
+                    <span class="stat-value">Secure</span>
+                    <span class="stat-label">Encrypted</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🧠</div>
+                <div class="stat-info">
+                    <span class="stat-value">OpenAI</span>
+                    <span class="stat-label">Intelligence</span>
+                </div>
+            </div>
+        </section>
+
+        <main id="main-app">
+            <!-- App Section -->
+            <div class="app-card glass">
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="showTab('upload')">
+                        <span class="icon">📂</span> Upload Audio
+                    </button>
+                    <button class="tab-btn" onclick="showTab('live')">
+                        <span class="icon">🎙️</span> Live Recording
+                    </button>
+                </div>
+
+                <!-- Upload Section -->
+                <div id="upload" class="tab-content active">
+                    <div class="action-area">
+                        <h2>Upload Audio File</h2>
+                        <p class="hint">Supported formats: .wav, .mp3, .m4a (Max 25MB)</p>
+                        <div class="file-upload-wrapper">
+                            <label for="fileInput" class="custom-file-upload">
+                                <span>Choose File</span>
+                                <input type="file" id="fileInput" accept=".wav,.mp3,.m4a">
+                            </label>
+                            <button id="uploadBtn" class="primary-btn" onclick="uploadDetails()">Upload &
+                                Transcribe</button>
+                        </div>
+                        <div id="uploadStatus" class="status-msg"></div>
+                    </div>
+                </div>
+
+                <!-- Live Section -->
+                <div id="live" class="tab-content">
+                    <div class="action-area">
+                        <h2>Live Transcription</h2>
+                        <div class="controls">
+                            <button id="startBtn" class="primary-btn" onclick="startRecording()">
+                                <span class="btn-icon">▶</span> Start
+                            </button>
+                            <button id="pauseBtn" class="secondary-btn" onclick="togglePause()" disabled>
+                                <span class="btn-icon">⏸</span> Pause
+                            </button>
+                            <button id="stopBtn" class="danger-btn" onclick="stopRecording()" disabled>
+                                <span class="btn-icon">⏹</span> Stop
+                            </button>
+                        </div>
+                    </div>
+                    <div id="recordingIndicator" class="hidden">
+                        <div class="pulse-ring"></div>
+                        <span class="live-label">Recording Live...</span>
+                    </div>
+                    <div class="live-transcript-box">
+                        <div class="box-tag">Real-time Feed</div>
+                        <p id="liveText" class="transcript-text">Waiting for speech...</p>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Results Section -->
+            <div class="results-container">
+                <div class="result-box glass">
+                    <div class="box-header">
+                        <h3><span class="icon">📝</span> Full Transcript</h3>
+                    </div>
+                    <textarea id="finalTranscript" readonly placeholder="Transcript will appear here..."></textarea>
+                </div>
+
+                <div class="result-box highlighted glass">
+                    <div class="box-header">
+                        <h3><span class="icon">✨</span> AI Clinical Note</h3>
+                        <button id="downloadPdfBtn" class="download-btn" onclick="downloadPDF()">
+                            <span class="icon">⬇</span> PDF
+                        </button>
+                    </div>
+                    <textarea id="clinicalNote" readonly
+                        placeholder="Structured clinical note will appear here..."></textarea>
+                </div>
+            </div>
+        </main>
+
+        <!-- About Section -->
+        <section id="about" class="about-section glass">
+            <div class="section-title">
+                <h2>About AI-SCRIBE</h2>
+                <div class="underline"></div>
+            </div>
+            <div class="about-grid">
+                <div class="about-content">
+                    <p>AI-SCRIBE is a cutting-edge clinical documentation assistant designed to alleviate the
+                        administrative
+                        burden on healthcare professionals. By leveraging advanced speech-to-text and large language
+                        models,
+                        it converts patient encounters into structured, professional clinical notes in seconds.</p>
+                    <ul class="features-list">
+                        <li><strong>High Accuracy:</strong> Powered by Azure Speech Service.</li>
+                        <li><strong>Structured Output:</strong> Intelligent summarization using OpenAI.</li>
+                        <li><strong>Efficiency:</strong> Saves hours of manual charting daily.</li>
+                        <li><strong>Versatile:</strong> Supports file uploads and live sessions.</li>
+                    </ul>
+                </div>
+                <div class="about-specs">
+                    <h3>Project Specifications</h3>
+                    <div class="spec-table">
+                        <div class="spec-row">
+                            <span class="spec-label">Min Duration:</span>
+                            <span class="spec-value">1 Second</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Max Duration:</span>
+                            <span class="spec-value">30 Minutes</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Audio Formats:</span>
+                            <span class="spec-value">WAV, MP3, M4A</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">AI Engine:</span>
+                            <span class="spec-value">GPT-4 (Azure OpenAI)</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Transcription:</span>
+                            <span class="spec-value">Azure Speech SDK</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>&copy; 2025 AI-SCRIBE. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="/static/wav_encoder.js"></script>
+    <script src="/static/script.js"></script>
+</body>
+
+</html>
